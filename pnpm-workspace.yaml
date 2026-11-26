@@ -1,0 +1,15 @@
+packages:
+  - '.'
+
+nodeLinker: hoisted
+
+allowBuilds:
+  '@nestjs/core': true
+  better-sqlite3: true
+  esbuild: true
+  keytar: true
+  koffi: true
+
+overrides:
+  '@opentelemetry/semantic-conventions': '1.45.0'
+  tar: '^7.5.22'

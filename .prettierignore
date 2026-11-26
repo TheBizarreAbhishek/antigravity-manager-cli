@@ -1,0 +1,16 @@
+# Add files here to ignore them from prettier formatting
+/dist
+/out
+/coverage
+/.vite
+/.codex-worktrees
+README.md
+CHANGELOG.md
+/src/routeTree.gen.ts
+.agents/
+openspec/
+.agent/
+.claude/
+.codex
+# pnpm owns generated lockfile formatting.
+/pnpm-lock.yaml

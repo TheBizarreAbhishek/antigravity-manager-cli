@@ -1,0 +1,20 @@
+#!/usr/bin/env node
+'use strict';
+
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const standaloneEntry = path.join(root, 'cli', 'main.cjs');
+const repoDistEntry = path.join(root, 'dist', 'cli', 'main.cjs');
+
+if (fs.existsSync(standaloneEntry)) {
+  require(standaloneEntry);
+} else if (fs.existsSync(repoDistEntry)) {
+  require(repoDistEntry);
+} else {
+  process.stderr.write(
+    'CLI bundle not found. Run `pnpm run build` or `pnpm run build:runtime` first.\n',
+  );
+  process.exit(1);
+}
